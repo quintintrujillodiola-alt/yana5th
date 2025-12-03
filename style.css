@@ -1,0 +1,429 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Background with overlay */
+body {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+              url('https://img.freepik.com/premium-photo/arafed-woman-with-colorful-face-paint-flower-her-face-generative-ai_958098-67167.jpg')
+              no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* Header */
+header h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+header h2 {
+  font-size: 1.8em;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Falling hearts & flowers */
+.falling {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.falling span {
+  position: absolute;
+  font-size: 2em;
+  animation: fall linear infinite;
+}
+
+.heart { color: #ff4d6d; }
+.flower { color: #ffb6c1; }
+
+.falling span:nth-child(1) { left: 10%; animation-duration: 10s; animation-delay: 0s; }
+.falling span:nth-child(2) { left: 25%; animation-duration: 12s; animation-delay: 2s; }
+.falling span:nth-child(3) { left: 40%; animation-duration: 14s; animation-delay: 4s; }
+.falling span:nth-child(4) { left: 55%; animation-duration: 11s; animation-delay: 1s; }
+.falling span:nth-child(5) { left: 70%; animation-duration: 13s; animation-delay: 3s; }
+.falling span:nth-child(6) { left: 85%; animation-duration: 15s; animation-delay: 5s; }
+
+@keyframes fall {
+  0% { transform: translateY(-10%) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Carousel Section */
+.carousel-section h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+.carousel {
+  width: 80%;
+  margin: 0 auto 50px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.carousel-track {
+  display: flex;
+  width: calc(250px * 5);
+  animation: slide 20s linear infinite;
+}
+.carousel-track img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 15px;
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Typewriter Messages */
+.messages-section h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+.message {
+  font-size: 1.3em;
+  margin: 20px auto;
+  max-width: 800px;
+  background: rgba(0,0,0,0.5);
+  padding: 20px;
+  border-radius: 20px;
+  opacity: 0;
+}
+.typewriter {
+  overflow: hidden;
+  border-right: .15em solid #fff;
+  white-space: nowrap;
+  animation: typing 5s steps(60, end) forwards, blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; opacity: 1; }
+  to { width: 100%; opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: #fff; }
+}
+
+/* Story Section */
+.story-section {
+  max-width: 900px;
+  margin: 50px auto;
+  background: rgba(0,0,0,0.4);
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.story-section h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+.story-section p {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Footer */
+footer {
+  margin-top: 50px;
+  font-size: 1.2em;
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media(max-width: 900px){
+  .carousel-track img { width: 180px; height: 180px; }
+  header h1 { font-size: 2em; }
+  header h2 { font-size: 1.2em; }
+  .story-section p { font-size: 1em; }
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 3em;
+  top: 40%;
+  left: 50%;
+  animation: floatHeart 6s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes floatHeart {
+  0% { transform: translate(-50%, 0) rotate(0deg); opacity: 0; }
+  50% { transform: translate(-50%, -50px) rotate(180deg); opacity: 1; }
+  100% { transform: translate(-50%, 0) rotate(360deg); opacity: 0; }
+}
+
+.carousel-track img:hover {
+  transform: scale(1.1);
+  transition: transform 0.5s ease;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+.message:nth-child(1) { animation-delay: 0s; }
+.message:nth-child(2) { animation-delay: 6s; }
+.message:nth-child(3) { animation-delay: 12s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.typewriter {
+  animation: typing 5s steps(60, end) forwards, blink 0.75s step-end infinite, fadeIn 1s forwards;
+}
+
+.story-section {
+  background: linear-gradient(rgba(255,182,193,0.2), rgba(255,105,180,0.2)), rgba(0,0,0,0.4);
+  animation: fadeInStory 2s ease forwards;
+}
+
+@keyframes fadeInStory {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+body {
+  cursor: url('https://i.imgur.com/eYVfTcg.png') 16 16, auto; /* small petal cursor */
+}
+
+.hover-petals {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-petals::before,
+.hover-petals::after {
+  content: "🌸";
+  position: absolute;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.5s ease;
+}
+
+.hover-petals::before {
+  top: -10px;
+  left: -20px;
+}
+
+.hover-petals::after {
+  top: 10px;
+  right: -20px;
+}
+
+.hover-petals:hover::before,
+.hover-petals:hover::after {
+  opacity: 1;
+  transform: scale(1.5) translateY(-10px) rotate(20deg);
+}
+
+body:hover::after {
+  content: "🌸 🌺 💮 🌼";
+  position: fixed;
+  font-size: 1.2rem;
+  bottom: 20px;
+  left: 20px;
+  opacity: 0.7;
+  animation: floatingPetals 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatingPetals {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-40px) rotate(360deg); }
+}
+
+/* Ribbon Wave Effect (Pure CSS – Scroll Reactive) */
+.scroll-ribbon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 150%;
+  height: 250px;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 105, 180, 0.35),
+    rgba(255, 182, 193, 0.35),
+    rgba(255, 240, 245, 0.25)
+  );
+  pointer-events: none;
+  z-index: 0;
+  
+  /* Wavy edges */
+  clip-path: polygon(
+    0% 40%, 
+    10% 45%, 
+    20% 42%, 
+    30% 48%, 
+    40% 44%, 
+    50% 50%, 
+    60% 46%, 
+    70% 52%, 
+    80% 47%, 
+    90% 53%, 
+    100% 48%,
+    100% 100%, 
+    0% 100%
+  );
+  
+  /* Main ribbon wave animation */
+  animation: ribbonFloat 20s linear infinite alternate;
+  
+  /* Scroll-reactive movement (CSS magic!) */
+  transform: translateY(calc(var(--scroll, 0) * 0.5));
+  opacity: 0.7;
+}
+
+@keyframes ribbonFloat {
+  0% {
+    transform: translateX(-10%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(10%) rotate(2deg);
+  }
+}
+
+/* Create CSS variable that changes on scroll (no JS needed!) */
+body {
+  counter-reset: scroll;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  animation: scrollTracker 1s linear infinite;
+  counter-increment: scroll;
+}
+
+@keyframes scrollTracker {
+  to {
+    counter-increment: scroll;
+  }
+}
+
+/* Use scroll counter as variable */
+body {
+  --scroll: calc(counter(scroll) * 1px);
+}
+
+/* Mobile Enhancements */
+@media(max-width: 600px) {
+
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  header h2 {
+    font-size: 1.2em;
+  }
+
+  .carousel-track img {
+    width: 160px;
+    height: 160px;
+  }
+
+  .message {
+    font-size: 1.1em;
+    padding: 15px;
+  }
+
+  .story-section {
+    padding: 20px;
+  }
+
+  .story-section p {
+    font-size: 1em;
+  }
+
+  video, img {
+    max-width: 100%;
+  }
+}
+
+/* Video Section */
+.video-section {
+  margin-top: 40px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(0,0,0,0.4);
+  border-radius: 25px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.video-section h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.love-video {
+  width: 80%;
+  max-width: 700px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(255,182,193,0.7);
+  margin-top: 10px;
+}
+
+/* Prevent video from causing the page to zoom */
+video {
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari double-tap zoom */
+body {
+  touch-action: pan-x pan-y;
+}
+
+/* Make sure video size is enough so mobile won't viewport-zoom */
+.love-video {
+  max-width: 100%;
+  height: auto;
+}
+
+video {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  background-color: black; /* prevents white artifacts */
+}
+
+video, source {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}

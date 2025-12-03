@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+ <meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>Happy 13th Monthsary!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Happy 13th Monthsary, MY BABYYYYY! ❤️</h1>
+    <h2>To the most amazing girlfriend in the world</h2>
+  </header>
+
+  <!-- Falling Hearts & Flowers -->
+  <div class="falling">
+    <span class="heart">💖</span>
+    <span class="heart">❤️</span>
+    <span class="heart">💘</span>
+    <span class="flower">🌸</span>
+    <span class="flower">🌹</span>
+    <span class="flower">💐</span>
+  </div>
+
+  <!-- Sliding Photo Carousel -->
+  <section class="carousel-section">
+    <h2>Our Memories, Baby hehe 🌸</h2>
+    <div class="carousel">
+      <div class="carousel-track">
+        <img src="https://i.imgur.com/kJuR3gJ.jpg" alt="MY BABYY!">
+        <img src="https://i.imgur.com/x2VZdxi.jpg" alt="MY DARLINGG!">
+        <img src="https://i.imgur.com/v1lLHz0.jpg" alt="MY PALANGGA!!">
+        <img src="https://i.imgur.com/P4a3Fum.jpg" alt="MY LOVEE!">
+        <img src="https://i.imgur.com/r9JQU3s.jpg" alt="MY MOMMYY!">
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+<section class="video-section">
+  <h2>Our Video BABYYY!! 🎥💖</h2>
+
+  <video class="love-video" controls playsinline webkit-playsinline disablepictureinpicture controlsList="nodownload noplaybackrate">
+    <source src="https://www.dropbox.com/scl/fi/ejlp9gj99ciyr7jy4zor5/92800c35-01d6-4005-84b1-69e31605bd34.mp4?rlkey=b5chobx6lcy2ys936ejcy8dmd&st=j4tmiz5p&raw=1" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+</section>
+
+  <!-- Typewriter Messages -->
+  <section class="messages-section">
+    <h2>Messages From My Heart BABY HEHEHE 💌</h2>
+    <div class="message typewriter">
+      It’s been 13 amazing months with you, My Love. Every moment with you is magical. 🌹
+    </div>
+    <div class="message typewriter" style="animation-delay: 6s;">
+      I love your smile, your kindness, and your heart. You are my sunshine. ☀️
+    </div>
+    <div class="message typewriter" style="animation-delay: 12s;">
+      Thank you for being my everything. I look forward to all our future memories. 💖
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="story-section">
+    <h2>Our Story 📖</h2>
+    <p>From the first day we met, I knew you were special. Every laugh, hug, and secret has brought us closer. Each adventure with you is a treasure. 💕</p>
+    <p>Through these 13 months, I’ve learned the meaning of love. You are my best friend, my confidant, my mommy, and my love forever. 🌹</p>
+  </section>
+
+  <!-- Floating Heart -->
+  <div class="floating-heart">💗</div>
+
+  <!-- Confetti -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Background Music --> 
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.dropbox.com/scl/fi/2nnbrb56wfnu94m7fa5rk/mine-all-mine.mp3?rlkey=jl4obvads5qs4cffwa2alcd0b&st=4jvivtei&raw=1" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <button id="play-music" style="margin-top:30px; padding:10px 20px; font-size:1em; border-radius:15px; cursor:pointer;">🎵 Play Music</button>
+
+  <!-- Ribbon Wave -->
+  <div class="scroll-ribbon"></div>
+
+  <!-- Play Button Script -->
+  <script>
+    const music = document.getElementById('bg-music');
+    const button = document.getElementById('play-music');
+    button.addEventListener('click', () => music.play());
+  </script>
+
+  <!-- Confetti Script -->
+  <script>
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confettiCount = 100;
+    const confetti = [];
+
+    for(let i=0; i<confettiCount; i++){
+      confetti.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*6+4,
+        d: Math.random()*confettiCount,
+        color: `hsl(${Math.random()*360}, 100%, 70%)`,
+        tilt: Math.random()*10-10
+      });
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.lineWidth = c.r/2;
+        ctx.strokeStyle = c.color;
+        ctx.moveTo(c.x + c.tilt + c.r/4, c.y);
+        ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r/4);
+        ctx.stroke();
+      });
+      updateConfetti();
+    }
+
+    function updateConfetti() {
+      confetti.forEach(c => {
+        c.y += Math.cos(c.d) + 1 + c.r/2;
+        c.x += Math.sin(0.01) * 2;
+        if(c.y > canvas.height) {
+          c.y = -10;
+          c.x = Math.random()*canvas.width;
+        }
+      });
+    }
+
+    setInterval(drawConfetti, 20);
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+  <!-- Mobile Audio Unlock Script (Important!) -->
+  <script>
+    document.addEventListener('touchstart', function() {
+      const music = document.getElementById('bg-music');
+      if (music.paused) {
+        music.play().catch(() => {});
+      }
+    }, { once: true });
+  </script>
+
+</body>
+</html>
+
+<script>
+let lastTouchEnd = 0;
+document.addEventListener('touchend', function (event) {
+  const now = new Date().getTime();
+  if (now - lastTouchEnd <= 300) {
+    event.preventDefault();
+  }
+  lastTouchEnd = now;
+}, false);
+</script>
+
+<video>
+  crossorigin="anonymous"
+
+<video class="love-video"
+       controls
+       playsinline
+       webkit-playsinline
+       preload="auto"
+       muted
+       controlsList="nodownload">
+  <source src="https://www.dropbox.com/scl/fi/ejlp9gj99ciyr7jy4zor5/92800c35-01d6-4005-84b1-69e31605bd34.mp4?rlkey=b5chobx6lcy2ys936ejcy8dmd&st=j4tmiz5p&raw=1" type="video/mp4">
+</video>
+
+<button id="startAudio">🎵 Play Music</button>
+
+<script>
+document.getElementById("startAudio").addEventListener("click", () => {
+  const music = document.getElementById("bg-music");
+  music.muted = false;   // required for Safari
+  music.play();
+});
+</script>
+
+<audio id="bg-music" preload="auto" muted loop crossorigin="anonymous">
+  <source src="https://www.dropbox.com/scl/fi/2nnbrb56wfnu94m7fa5rk/mine-all-mine.mp3?rlkey=jl4obvads5qs4cffwa2alcd0b&st=4jvivtei&raw=1" type="audio/mpeg">
+</audio>
+
+<button id="playMusicBTN">🎵 Play Music</button>
+
+<script>
+const bgMusic = document.getElementById("bg-music");
+const playBTN = document.getElementById("playMusicBTN");
+
+playBTN.addEventListener("click", async () => {
+  try {
+    bgMusic.muted = false; // required for Safari/macOS
+    await bgMusic.play();
+    playBTN.textContent = "🎶 Music Playing";
+  } catch (err) {
+    console.log("Safari blocked audio:", err);
+  }
+});
+</script>
+
+<script>
+function enableAudioAnywhere() {
+  bgMusic.muted = false;
+  bgMusic.play();
+  document.removeEventListener("click", enableAudioAnywhere);
+}
+
+document.addEventListener("click", enableAudioAnywhere);
+</script>
+
+<script>
+const isMacOS = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+
+if (isMacOS) {
+  document.addEventListener("click", () => {
+    bgMusic.muted = false;
+    bgMusic.play();
+  }, { once: true });
+}
+</script>
